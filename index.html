@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProMic Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 80px; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.8rem; margin-bottom: 4px; }
+  h2 { font-size: 1.25rem; margin-top: 2.2em; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
+  h3 { font-size: 1.05rem; margin-top: 1.4em; }
+  .meta { color: #666; font-size: 0.9rem; margin-bottom: 2em; }
+  ul { padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; font-size: 0.92rem; vertical-align: top; }
+  th { background: #f5f5f5; }
+  code { background: #f2f2f2; padding: 0.1em 0.4em; border-radius: 3px; font-size: 0.9em; }
+  .note { background: #fff8e1; border-left: 3px solid #f0b90b; padding: 10px 14px; font-size: 0.9rem; margin: 1.5em 0; }
+</style>
+</head>
+<body>
+
+<h1>ProMic Privacy Policy</h1>
+<p class="meta">Effective date: <strong>July 26, 2026</strong> &nbsp;|&nbsp; App: ProMic (<code>com.promic.app</code>) &nbsp;|&nbsp; Developer: <strong>Senthil Kumar</strong></p>
+
+<p>
+ProMic is a personal safety app. A <strong>Host</strong> uses ProMic to share live audio, video, and
+location with people they trust — their <strong>Connected Users</strong> — during an emergency or a
+monitored check-in. This policy explains what information ProMic collects, why, how it's shared,
+and the choices you have. It applies to everyone who uses the app, in both the Host and Connected
+User roles.
+</p>
+
+<p>
+If anything below doesn't match what you see the app actually doing, that's a bug in this document,
+not a license to assume — please <a href="#contact">contact us</a>.
+</p>
+
+<h2>1. Information We Collect</h2>
+
+<h3>1.1 Information you provide directly</h3>
+<table>
+<tr><th>Data</th><th>Why we collect it</th></tr>
+<tr><td>Phone number</td><td>Used to pair a Host with their Connected Users during setup, and to deliver a one-time SMS passcode used only for that pairing step.</td></tr>
+<tr><td>Display name / profile info</td><td>Shown to the people in your Circle so they know who they're connected to.</td></tr>
+<tr><td>Emergency contacts (name + phone number)</td><td>The people ProMic notifies, and in what order (escalation tiers), during an emergency.</td></tr>
+<tr><td>App passcode</td><td>Stored only on your device, never transmitted to us, and never visible to anyone else. It gates access to the app itself.</td></tr>
+</table>
+
+<h3>1.2 Information collected automatically while you use ProMic</h3>
+<table>
+<tr><th>Data</th><th>When it's collected</th><th>Why</th></tr>
+<tr><td>Precise (GPS) and approximate location</td><td>While a Host has an active session or an emergency is triggered, including in the background</td><td>Lets a Host's Connected Users see where they are during an emergency or live tracking session.</td></tr>
+<tr><td>Audio recordings</td><td>During a live-streamed or emergency-triggered session</td><td>The core safety feature — lets Connected Users hear what's happening around the Host in real time, and review a short backup afterward.</td></tr>
+<tr><td>Video recordings</td><td>During an emergency-triggered session</td><td>Same purpose as audio — additional context for Connected Users and, if needed, for the Host's own record afterward.</td></tr>
+<tr><td>Bluetooth signals</td><td>During device pairing, and as a fallback location signal when GPS is unavailable</td><td>Nearby-device discovery for pairing; approximate positioning when GPS can't get a fix (e.g. indoors).</td></tr>
+<tr><td>Presence / online status</td><td>Whenever the app is running</td><td>Lets your Circle see who's currently reachable.</td></tr>
+<tr><td>Push notification token (Firebase Cloud Messaging)</td><td>On app install/login</td><td>Delivers emergency alerts and status notifications even when the app isn't open.</td></tr>
+<tr><td>Basic diagnostic/technical data</td><td>Ongoing</td><td>Standard app operation (network connectivity checks) — not used for advertising or profiling.</td></tr>
+</table>
+
+<h3>1.3 On-device AI processing</h3>
+<p>
+ProMic includes an on-device threat-detection model that listens for indicators of a potential
+emergency (e.g. distress sounds) while a session is active. This processing happens entirely on
+your device — the audio used for this analysis is not uploaded anywhere as part of this feature.
+</p>
+
+<h2>2. How We Use Your Information</h2>
+<ul>
+  <li>To operate ProMic's core safety features: live audio/video/location sharing between a Host and their chosen Connected Users, and emergency alerting.</li>
+  <li>To pair devices and verify a phone number during setup.</li>
+  <li>To notify your emergency contacts and Connected Users when an emergency is triggered.</li>
+  <li>To maintain a short rolling backup of recent audio/video so nothing is lost if a Connected User wasn't actively watching when an incident started.</li>
+  <li>To keep the app secure and functioning (diagnostics, abuse prevention).</li>
+</ul>
+<p>We do <strong>not</strong> use your data for advertising, and we do <strong>not</strong> sell your personal information to anyone.</p>
+
+<h2>3. How Information Is Shared</h2>
+<h3>3.1 With people you choose</h3>
+<p>
+Location, audio, video, and status information generated during a session are visible only to the
+Host and the specific Connected Users the Host has added to their Circle — never to the general
+public, and never to other ProMic users outside that Circle.
+</p>
+
+<h3>3.2 With service providers</h3>
+<p>We use the following infrastructure providers to operate ProMic. They process data on our behalf and are contractually/technically restricted from using it for their own purposes:</p>
+<ul>
+  <li><strong>Google Firebase</strong> (Realtime Database, Cloud Storage, Cloud Messaging, Authentication) — stores account, location, backup, and connection data, protected by access rules that restrict each piece of data to the Host and their own Connected Users.</li>
+  <li><strong>Our audio relay server</strong> — relays live encrypted audio between a Host and their Connected Users in real time. Audio frames passing through the relay are end-to-end encrypted; the relay cannot decrypt or read their contents.</li>
+</ul>
+
+<h3>3.3 Legal disclosure</h3>
+<p>We may disclose information if required by law, or in a good-faith belief that it's necessary to protect the rights, safety, or property of ProMic, our users, or the public.</p>
+
+<h2>4. Data Retention</h2>
+<ul>
+  <li>Audio/video backup segments are retained for up to <strong>7 days</strong>, after which they are automatically deleted.</li>
+  <li>The rolling ~15-minute "just heard" audio buffer used while actively listening is held only in the Connected User's own device memory — it is not uploaded to or stored on our servers.</li>
+  <li>Location, presence, and session data are retained only as long as needed to operate an active or recent session, and are removed when a Host ends a session or the retention window above elapses.</li>
+  <li>Emergency contact and profile information is retained until you remove it or delete your account.</li>
+</ul>
+
+<h2>5. Data Security</h2>
+<ul>
+  <li>Live audio is encrypted (AES-GCM) end-to-end between a Host and their Connected Users — our relay server only ever handles ciphertext.</li>
+  <li>All data in transit uses TLS.</li>
+  <li>Access to stored data is enforced server-side: a user can only read or write data belonging to their own account or their own Circle — never anyone else's.</li>
+  <li>Your app passcode never leaves your device.</li>
+</ul>
+<p>No method of transmission or storage is 100% secure, but we work to protect your information using industry-standard practices appropriate to a safety app.</p>
+
+<h2>6. Your Choices</h2>
+<ul>
+  <li><strong>Permissions:</strong> You can revoke microphone, camera, location, or Bluetooth permissions at any time in your device settings — core safety features won't work without them, but the choice is yours.</li>
+  <li><strong>Connections:</strong> A Host can remove a Connected User from their Circle at any time, which immediately ends that person's access to future session data.</li>
+  <li><strong>Data deletion:</strong> You can request deletion of your ProMic account and associated data by contacting us at the address below. We will delete your data within a reasonable time, except where retention is required by law.</li>
+</ul>
+
+<h2>7. Children's Privacy</h2>
+<p>ProMic is not directed at children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us and we will delete it.</p>
+
+<h2>8. Changes to This Policy</h2>
+<p>We may update this policy as ProMic evolves. Material changes will be reflected by updating the effective date above; continued use of the app after a change means you accept the updated policy.</p>
+
+<h2 id="contact">9. Contact Us</h2>
+<p>Questions about this policy or your data, or requests to delete your account: <strong>senkumram777@gmail.com</strong></p>
+
+</body>
+</html>
