@@ -106,7 +106,8 @@ public, and never to other ProMic users outside that Circle.
 
 <h2>5. Data Security</h2>
 <ul>
-  <li>Live audio is encrypted (AES-GCM) end-to-end between a Host and their Connected Users — our relay server only ever handles ciphertext.</li>
+  <li>Live audio is encrypted (AES-256-GCM) with a fresh key generated for each streaming session, so our relay server only ever handles ciphertext and can't listen in. That session key is distributed through our backend to the Host's connected users, governed by the same access rules described below — this protects the content from our relay and from anyone without access to your Circle, but isn't textbook end-to-end encryption with a key exchanged independently of our infrastructure.</li>
+  <li>Backup audio segments and emergency video clips are also encrypted (AES-256-GCM) before they're uploaded to storage, using a persistent per-Host key distributed the same way — so the stored file itself is ciphertext, not just protected by transit/access controls.</li>
   <li>All data in transit uses TLS.</li>
   <li>Access to stored data is enforced server-side: a user can only read or write data belonging to their own account or their own Circle — never anyone else's.</li>
   <li>Your app passcode never leaves your device.</li>
